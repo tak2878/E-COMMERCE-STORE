@@ -9,6 +9,7 @@ import { router } from "../routes/Routes";
 
 const customBaseQuery = fetchBaseQuery({
   baseUrl: "http://localhost:5001/api",
+  credentials: "include",
 });
 
 type ErrorResponse = string | { title: string } | { errors: string[] };
@@ -41,7 +42,7 @@ export const baseQueryWithErrorHandling = async (
     } else {
       title = responseData as string;
     }
-    console.log(responseData,"responseDatae")
+    console.log(responseData, "responseDatae");
     switch (status) {
       case 400:
         toast.error(title);
