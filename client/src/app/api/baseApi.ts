@@ -48,6 +48,8 @@ export const baseQueryWithErrorHandling = async (
         toast.error(title);
         break;
       case 401:
+        toast.error(title);
+        break;
       case 404:
         router.navigate("/not-found");
         break;
